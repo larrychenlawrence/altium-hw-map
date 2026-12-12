@@ -1,5 +1,7 @@
 # altium-hw-map
 
+[![Tests](https://github.com/larrychenlawrence/altium-hw-map/actions/workflows/tests.yml/badge.svg)](https://github.com/larrychenlawrence/altium-hw-map/actions/workflows/tests.yml)
+
 > **Python 确定性机械抽数 + 大模型语义决策** 的 Altium / Protel 硬件解析 Skill —— 让嵌入式单片机工程师不用反复翻看原理图和 PCB 图，就能让 AI 对整块板子的硬件契约了如指掌。
 
 ## 核心设计理念
@@ -10,6 +12,15 @@
 2. **门控面板 SVG 渲染与旋转自检（`scripts/render_panel_svg.py`）**：仅在检测到独立 LED 或数码管时生成 `PANEL_LAYOUT.svg`；自动对 `BOTTOM` 层元件做水平镜像还原为正面视角，支持 `PANEL_OVERRIDE.json` 人工纠错覆盖，并支持大模型看图自检后按 `0° / 90° / 180° / 270°` 旋转重绘。
 3. **段码 LCD 智能识别与深度解析引导**：检测到 `COM`/`SEG`/`LCD` 网络或斑马条（导电胶条）特征且无点阵数码管时，主动提示用户补传 LCD 图纸（`.dwg` 导出的图片/PDF、DXF 或段码真值表），先产出结构化 `LCD_SEG_MAP.md`，再交由大模型编写显示驱动与字库。
 4. **面向固件开发的硬件契约（`HW_MAP.md`）**：输出涵盖 **电气极性与驱动方式、上电/使能/采样时序、引脚复用与 NC/DNP 贴片防呆、基于真实网表的现象排障索引** 的完整映射文档。
+
+---
+
+## 真实案例
+
+四份来自量产板的脱敏输出，展示了这个 skill 能挖出、而纯网表倾倒会漏掉的坑：
+继电器序号 ≠ 继电器位号（`relay1 -> K3`）、MIPI 差分对复用为触摸 I2C、
+`DIG3` 其实是指示灯而不是第三位数码、编程引脚与继电器共用。
+入口见[案例索引](examples/CASE_STUDIES_README.md)。
 
 ---
 
@@ -80,7 +91,14 @@ altium-hw-map/
 │   └── render_panel_svg.py
 ├── tests/
 │   └── test_pure_functions.py
+├── .github/workflows/
+│   └── tests.yml
 └── examples/
+    ├── CASE_STUDIES_README.md
+    ├── CASE1_N76E616_rotary_thermostat.md
+    ├── CASE2_IT9830_slim_thermostat.md
+    ├── CASE3_ESP32H2_TRV.md
+    ├── CASE4_IT9832_heatpump.md
     ├── PANEL_OVERRIDE.example.json
     ├── RAW_HW_FACTS.example.json
     ├── PANEL_LAYOUT.example.svg

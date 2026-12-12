@@ -1,5 +1,7 @@
 # altium-hw-map
 
+[![Tests](https://github.com/larrychenlawrence/altium-hw-map/actions/workflows/tests.yml/badge.svg)](https://github.com/larrychenlawrence/altium-hw-map/actions/workflows/tests.yml)
+
 > **Deterministic Hardware Fact Extraction + LLM Semantic Decision-Making** for Altium Designer / Protel schematics and PCBs — so embedded firmware engineers no longer need to manually trace schematics and PCB layouts before writing drivers or debugging hardware.
 
 ## Why `altium-hw-map`?
@@ -12,6 +14,16 @@ Dumping raw schematic or PCB primitives directly into an LLM context often cause
 2. **Gated Panel SVG Visualization (`scripts/render_panel_svg.py`)**: Automatically generates `PANEL_LAYOUT.svg` when discrete LEDs or 7-segment displays are detected—automatically mirroring `BOTTOM`-layer components to a front-facing view, supporting `PANEL_OVERRIDE.json` corrections, and rotating (`0° / 90° / 180° / 270°`) after visual orientation inspection.
 3. **Guided Segment-LCD Deep Parsing**: When `COM`/`SEG`/`LCD` nets or zebra-strip/glass footprints are detected without discrete LED matrices, prompts the user to supply the LCD drawing (`.dwg` image/PDF export, DXF, or segment truth table), parses pin/segment mappings first, and outputs `LCD_SEG_MAP.md` before firmware generation.
 4. **Hardware-to-Firmware Contract (`HW_MAP.md`)**: Produces an actionable firmware guide covering electrical polarity & drive topologies, power-up/enable/sampling timing contracts, pinmux & `NC/DNP` population caveats, and a fact-grounded symptom-to-debug lookup table.
+
+---
+
+## Real-World Case Studies
+
+Four sanitized outputs from production boards show the traps this skill surfaces
+that a plain netlist dump would miss — relay index ≠ relay designator
+(`relay1 -> K3`), MIPI lanes reused as touch I2C, `DIG3` turning out to be
+indicator LEDs rather than a third digit, and programming pins shared with a
+relay. Start with the [case-study index](examples/CASE_STUDIES_README.md).
 
 ---
 
@@ -31,7 +43,14 @@ altium-hw-map/
 │   └── render_panel_svg.py
 ├── tests/
 │   └── test_pure_functions.py
+├── .github/workflows/
+│   └── tests.yml
 └── examples/
+    ├── CASE_STUDIES_README.md
+    ├── CASE1_N76E616_rotary_thermostat.md
+    ├── CASE2_IT9830_slim_thermostat.md
+    ├── CASE3_ESP32H2_TRV.md
+    ├── CASE4_IT9832_heatpump.md
     ├── PANEL_OVERRIDE.example.json
     ├── RAW_HW_FACTS.example.json
     ├── PANEL_LAYOUT.example.svg
