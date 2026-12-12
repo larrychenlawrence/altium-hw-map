@@ -4,6 +4,11 @@
 
 > **Deterministic Hardware Fact Extraction + LLM Semantic Decision-Making** for Altium Designer / Protel schematics and PCBs — so embedded firmware engineers no longer need to manually trace schematics and PCB layouts before writing drivers or debugging hardware.
 
+**Explain your board once.** The generated `HW_MAP.md` is your board's hardware
+contract — drop it in the firmware repo and every agent session after that starts
+already knowing your pinout, polarities, and enable sequences, ready to write
+drivers. No more re-explaining which IO connects to what, once per chat.
+
 ## Why `altium-hw-map`?
 
 Dumping raw schematic or PCB primitives directly into an LLM context often causes hallucinations on pin multiplexing, active polarity, mirrored `BOTTOM`-layer displays, and multi-hop enable dependencies.
