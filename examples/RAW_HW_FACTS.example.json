@@ -1,0 +1,280 @@
+{
+  "source_file": "ExampleBoard.PrjPcb",
+  "schematic": {
+    "component_count": 5,
+    "net_count": 4,
+    "jumper_count": 1,
+    "duplicate_designators": [],
+    "components": [
+      {
+        "designator": "D1",
+        "value": "GREEN",
+        "lib_reference": "LED",
+        "description": "Power indicator",
+        "footprint": "LED0603",
+        "parameters": {
+          "Value": "GREEN"
+        },
+        "pins": [
+          {
+            "pin": "1",
+            "pin_name": "A",
+            "net": "VCC"
+          },
+          {
+            "pin": "2",
+            "pin_name": "K",
+            "net": "LED_A"
+          }
+        ]
+      },
+      {
+        "designator": "D2",
+        "value": "7SEG",
+        "lib_reference": "7SEG",
+        "description": "Digit segment",
+        "footprint": "7SEG-1",
+        "parameters": {
+          "Value": "7SEG"
+        },
+        "pins": [
+          {
+            "pin": "1",
+            "pin_name": "A",
+            "net": "SEG_A"
+          }
+        ]
+      },
+      {
+        "designator": "SW1",
+        "value": "KEY",
+        "lib_reference": "SW",
+        "description": "Mode key",
+        "footprint": "SW_PUSH",
+        "parameters": {
+          "Value": "KEY"
+        },
+        "pins": [
+          {
+            "pin": "1",
+            "pin_name": "1",
+            "net": "KEY_1"
+          },
+          {
+            "pin": "2",
+            "pin_name": "2",
+            "net": "GND"
+          }
+        ]
+      },
+      {
+        "designator": "U1",
+        "value": "MCU",
+        "lib_reference": "MCU",
+        "description": "Controller",
+        "footprint": "QFN32",
+        "parameters": {
+          "Value": "MCU"
+        },
+        "pin_count": 4,
+        "pin_count_is_connected_only": true,
+        "pins": [
+          {
+            "pin": "1",
+            "pin_name": "P0",
+            "net": "LED_A"
+          },
+          {
+            "pin": "2",
+            "pin_name": "P1",
+            "net": "SEG_A"
+          },
+          {
+            "pin": "3",
+            "pin_name": "P2",
+            "net": "KEY_1"
+          },
+          {
+            "pin": "4",
+            "pin_name": "VDD",
+            "net": "VCC"
+          }
+        ]
+      },
+      {
+        "designator": "JP1",
+        "value": "",
+        "lib_reference": "",
+        "description": "solder bridge",
+        "footprint": "SolderBridge",
+        "parameters": {},
+        "pins": [
+          {
+            "pin": "1",
+            "pin_name": "1",
+            "net": "BOOT0"
+          },
+          {
+            "pin": "2",
+            "pin_name": "2",
+            "net": "GND"
+          }
+        ]
+      }
+    ],
+    "nets": [
+      {
+        "name": "GND",
+        "endpoint_count": 3,
+        "endpoints": [
+          {
+            "designator": "D1",
+            "pin": "2",
+            "pin_name": "K"
+          },
+          {
+            "designator": "SW1",
+            "pin": "2",
+            "pin_name": "2"
+          },
+          {
+            "designator": "JP1",
+            "pin": "2",
+            "pin_name": "2"
+          }
+        ]
+      },
+      {
+        "name": "LED_A",
+        "endpoint_count": 2,
+        "endpoints": [
+          {
+            "designator": "D1",
+            "pin": "2",
+            "pin_name": "K"
+          },
+          {
+            "designator": "U1",
+            "pin": "1",
+            "pin_name": "P0"
+          }
+        ]
+      },
+      {
+        "name": "SEG_A",
+        "endpoint_count": 2,
+        "endpoints": [
+          {
+            "designator": "D2",
+            "pin": "1",
+            "pin_name": "A"
+          },
+          {
+            "designator": "U1",
+            "pin": "2",
+            "pin_name": "P1"
+          }
+        ]
+      },
+      {
+        "name": "VCC",
+        "endpoint_count": 2,
+        "endpoints": [
+          {
+            "designator": "D1",
+            "pin": "1",
+            "pin_name": "A"
+          },
+          {
+            "designator": "U1",
+            "pin": "4",
+            "pin_name": "VDD"
+          }
+        ]
+      }
+    ],
+    "jumpers": [
+      {
+        "designator": "JP1",
+        "footprint": "SolderBridge",
+        "value": "",
+        "matched_by": "designator",
+        "category": "short_point",
+        "pin_count": 2,
+        "physical_pin_count": null,
+        "pin_count_is_connected_only": true,
+        "pin_nets": [
+          {
+            "pin": "1",
+            "pin_name": "1",
+            "net": "BOOT0"
+          },
+          {
+            "pin": "2",
+            "pin_name": "2",
+            "net": "GND"
+          }
+        ],
+        "bridged_nets": [
+          "BOOT0",
+          "GND"
+        ]
+      }
+    ]
+  },
+  "pcb": {
+    "placement_count": 5,
+    "placements": [
+      {
+        "designator": "D1",
+        "layer": "BOTTOM",
+        "x_mil": 0,
+        "y_mil": 0,
+        "rotation_deg": 0.0,
+        "footprint": "LED0603",
+        "lib_reference": "LED",
+        "description": "Power indicator"
+      },
+      {
+        "designator": "D2",
+        "layer": "BOTTOM",
+        "x_mil": 0,
+        "y_mil": 150,
+        "rotation_deg": 90.0,
+        "footprint": "7SEG-1",
+        "lib_reference": "7SEG",
+        "description": "Digit segment"
+      },
+      {
+        "designator": "SW1",
+        "layer": "TOP",
+        "x_mil": 300,
+        "y_mil": 0,
+        "rotation_deg": 0.0,
+        "footprint": "SW_PUSH",
+        "lib_reference": "SW",
+        "description": "Mode key"
+      },
+      {
+        "designator": "U1",
+        "layer": "TOP",
+        "x_mil": 150,
+        "y_mil": 80,
+        "rotation_deg": 0.0,
+        "footprint": "QFN32",
+        "lib_reference": "MCU",
+        "description": "Controller"
+      },
+      {
+        "designator": "JP1",
+        "layer": "BOTTOM",
+        "x_mil": 400,
+        "y_mil": 120,
+        "rotation_deg": 0.0,
+        "footprint": "SolderBridge",
+        "lib_reference": "",
+        "description": "solder bridge"
+      }
+    ]
+  }
+}

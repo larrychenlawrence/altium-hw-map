@@ -1,0 +1,12 @@
+altium-hw-map
+Copyright (c) 2026 altium-hw-map contributors
+
+Runtime dependency notice
+-------------------------
+This skill imports `altium-monkey` at runtime, which is licensed under
+AGPL-3.0 (upstream: https://github.com/wavenumber-eng/altium_monkey).
+
+The MIT license in LICENSE covers only the original code of this repository.
+The AGPL-3.0 terms of `altium-monkey` apply to that dependency and are not
+superseded here. Review both licenses before redistributing the combined work
+or offering it as a network service.

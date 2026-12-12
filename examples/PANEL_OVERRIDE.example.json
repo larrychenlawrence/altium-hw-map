@@ -1,0 +1,11 @@
+{
+  "mirror_bottom": true,
+  "rotation_deg": 0,
+  "lang": "zh",
+  "components": {
+    "LED1": { "label": "PWR", "role": "indicator" },
+    "LED2": { "label": "MODE", "role": "digit_v" },
+    "SW1": { "label": "MODE", "role": "key" },
+    "D9": { "label": "NC", "role": "hidden" }
+  }
+}

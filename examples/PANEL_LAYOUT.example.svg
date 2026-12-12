@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="355" viewBox="0 0 540 355">
+  <defs>
+    <style>
+      .bg { fill: #141820; }
+      .board { fill: #1e2530; stroke: #384454; stroke-width: 1.5; }
+      .title { fill: #f1f5f9; font: bold 15px "Segoe UI", "Microsoft YaHei", "DejaVu Sans", sans-serif; }
+      .sub { fill: #94a3b8; font: 12px "Segoe UI", "Microsoft YaHei", "DejaVu Sans", sans-serif; }
+      .lbl-led { fill: #fde68a; font: bold 11px Consolas, monospace; text-anchor: middle; }
+      .lbl-icon { fill: #7dd3fc; font: bold 11px Consolas, monospace; text-anchor: middle; }
+      .lbl-key { fill: #86efac; font: bold 11px Consolas, monospace; text-anchor: middle; }
+      .seg-digit { fill: #f97316; stroke: #fed7aa; stroke-width: 1.2; opacity: 0.92; }
+      .seg-icon { fill: #0ea5e9; stroke: #bae6fd; stroke-width: 1.2; opacity: 0.92; }
+      .key-box { fill: #166534; stroke: #4ade80; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="100%" height="100%" />
+  <rect class="board" x="54.0" y="63.0" width="432.0" height="244.0" rx="12" />
+  <text class="title" x="24" y="30">面板 LED 与按键空间排布图 - ExampleBoard.PrjPcb</text>
+  <text class="sub" x="24" y="50">产品正面外观视角（BOTTOM 层已水平镜像） | LED: 2 | 按键: 1</text>
+  <rect class="key-box" x="428.0" y="261.0" width="44" height="28" rx="6" />
+  <text class="lbl-key" x="450.0" y="279.0">SW1</text>
+  <rect class="seg-digit" x="432.0" y="270.0" width="36" height="10" rx="4" />
+  <text class="lbl-led" x="450.0" y="265.0">D1</text>
+  <rect class="seg-digit" x="445.0" y="77.0" width="10" height="36" rx="4" />
+  <text class="lbl-led" x="450.0" y="73.0">D2</text>
+  <rect class="seg-digit" x="24" y="323" width="18" height="8" rx="3" />
+  <text class="sub" x="48" y="331">水平/垂直 LED 段</text>
+  <circle class="seg-icon" cx="175" cy="327" r="5" />
+  <text class="sub" x="186" y="331">独立图标灯</text>
+  <rect class="key-box" x="275" y="321" width="18" height="12" rx="3" />
+  <text class="sub" x="299" y="331">按键</text>
+  <text class="sub" x="516" y="331" text-anchor="end">支持 PANEL_OVERRIDE.json 人工校正重绘</text>
+</svg>

@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+*.log
+
+# Generated working artifacts & local overrides (examples/ must stay tracked)
+RAW_HW_FACTS*.json
+PANEL_LAYOUT*.svg
+PANEL_OVERRIDE.json
+HW_MAP.md
+*_HW_MAP*.md
+LCD_SEG_MAP*.md
+!examples/**
+!examples/*.md
+!examples/*.json
+
+# Proprietary / local CAD & EDA source files (both cases for case-sensitive FS)
+*.SchDoc
+*.schdoc
+*.PcbDoc
+*.pcbdoc
+*.PrjPcb
+*.prjpcb
+*.Sch
+*.PCB
+*.DDB
+*.ddb
+*.dwg
+*.dxf
+
+# Altium auxiliary noise
+History/
+__Previews/
+Project Logs for */
+Project Outputs for */
+*.PcbDocPreview
+*.SchDocPreview
+~$*
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
